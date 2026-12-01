@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Store — Younes Spicyal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:ital,wght@1,800;1,900&family=Inter:wght@400;500;600;700;800;900&family=Montserrat:ital,wght@1,800;1,900&display=swap" rel="stylesheet">
+
+    <style>
+        html, body {
+            margin: 0;
+            min-height: 100vh;
+            background-color: #050505;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        .display-title {
+            font-family: 'Cinzel', 'Montserrat', serif;
+            font-style: italic;
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            text-shadow: 0 0 18px rgba(255, 255, 255, 0.8), 0 0 36px rgba(244, 143, 156, 0.45);
+        }
+
+        .glass-card {
+            position: relative;
+            background: rgba(20, 20, 24, 0.54);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 14px 35px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(244, 143, 156, 0.24), transparent 68%);
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-6px) scale(1.015);
+            border-color: rgba(255, 175, 185, 0.6);
+            box-shadow:
+                0 20px 48px rgba(0, 0, 0, 0.85),
+                0 0 30px rgba(244, 143, 156, 0.38),
+                0 0 58px rgba(218, 62, 68, 0.22);
+        }
+
+        .glass-card:hover::before {
+            opacity: 1;
+        }
+
+        .glow-btn {
+            transition: all 0.22s ease;
+        }
+
+        .glow-btn:hover {
+            box-shadow: 0 0 22px rgba(244, 143, 156, 0.45), 0 0 38px rgba(255, 255, 255, 0.14);
+            border-color: rgba(255, 190, 200, 0.65);
+        }
+
+        #bg-video {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover;
+            z-index: -2;
+            filter: contrast(1.03) saturate(1.02) brightness(0.88);
+            transform: translateZ(0);
+        }
+    </style>
+</head>
+<body class="relative min-h-screen w-full flex flex-col items-center justify-start px-5 py-8 sm:py-12">
+
+    <!-- Background Video & Fallback from store_2.html -->
+    <video id="bg-video" autoplay loop muted playsinline preload="auto">
+        <source src="https://media.wallpaperengine.space/wallpapers/v1/bmw-m3-e46.mp4" type="video/mp4">
+    </video>
+    <div id="bg-fallback" class="hidden fixed inset-0 -z-20 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=1920&q=80');"></div>
+    <div class="fixed inset-0 -z-10 bg-gradient-to-b from-black/65 via-black/45 to-black/75 pointer-events-none"></div>
+
+    <!-- Top Navigation -->
+    <header class="relative z-20 w-full max-w-4xl flex items-center justify-between gap-3 mb-8">
+        <a 
+            href="./index.html" 
+            class="glow-btn flex items-center gap-2 px-4 h-11 rounded-2xl bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/15 text-xs sm:text-sm font-bold tracking-wider uppercase transition-all"
+        >
+            <i class="fa-solid fa-arrow-left text-rose-300"></i>
+            <span>Back to Bio</span>
+        </a>
+
+        <button 
+            id="copy-dc-top" 
+            type="button"
+            class="glow-btn flex items-center gap-2 px-4 h-11 rounded-2xl bg-rose-500/20 hover:bg-rose-500/35 backdrop-blur-md border border-rose-300/30 text-xs sm:text-sm font-bold tracking-wider transition-all cursor-pointer"
+        >
+            <i class="fa-brands fa-discord text-rose-300"></i>
+            <span>angilo0285</span>
+        </button>
+    </header>
+
+    <!-- Store Hero Title -->
+    <section class="relative z-20 w-full max-w-4xl text-center mb-8">
+        <h1 class="display-title text-3xl sm:text-5xl uppercase">
+            Younes Spicyal Store
+        </h1>
+        <p class="text-white/75 text-xs sm:text-sm mt-2 tracking-wide">
+            Free Fire Panel Developer • Hover cards for glow & click to copy Discord
+        </p>
+        <p id="copied-banner" class="text-emerald-400 text-xs font-bold mt-3 min-h-[20px]"></p>
+    </section>
+
+    <!-- Store Products Grid -->
+    <main class="relative z-20 w-full max-w-4xl grid grid-cols-1 md:grid-cols-3 gap-5" id="products-grid"></main>
+
+    <script>
+        const products = [
+            {
+                title: 'Free Fire VIP Panel',
+                badge: 'POPULAR',
+                price: '$15',
+                desc: 'Smooth aim assistance, ESP visuals, and fast updates with instant key setup.',
+                features: ['Instant Delivery', 'Regular Updates', 'Discord Support']
+            },
+            {
+                title: 'Bypass & Protection Pack',
+                badge: 'SHIELD',
+                price: '$10',
+                desc: 'Clean stability & anti-detection configuration built for smooth gameplay.',
+                features: ['Low Resource Impact', 'Clean Setup', 'Direct Assistance']
+            },
+            {
+                title: 'Custom Sens & Configs',
+                badge: 'PRO',
+                price: '$5',
+                desc: 'Tailored sensitivity & DPI profiles tuned for accuracy and low-end PCs.',
+                features: ['Custom Tuning', 'Fast Response', 'One-Time Price']
+            }
+        ];
+
+        const gridEl = document.getElementById('products-grid');
+        const bannerEl = document.getElementById('copied-banner');
+
+        function copyDiscord(productTitle = '') {
+            const username = 'angilo0285';
+            const input = document.createElement('input');
+            input.value = username;
+            document.body.appendChild(input);
+            input.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(input);
+
+            if (bannerEl) {
+                bannerEl.textContent = productTitle
+                    ? `Copied "${username}" for ${productTitle} — DM on Discord!`
+                    : `Copied Discord username: ${username}`;
+            }
+        }
+
+        if (gridEl) {
+            gridEl.innerHTML = products.map((p) => `
+                <article class="glass-card rounded-3xl p-6 flex flex-col justify-between text-left">
+                    <div class="relative z-10">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-rose-400/15 border border-rose-300/25 text-[10px] font-extrabold tracking-widest text-rose-200 uppercase">
+                                ${p.badge}
+                            </span>
+                            <span class="text-xl font-black text-white">${p.price}</span>
+                        </div>
+                        <h2 class="text-lg font-extrabold text-white mb-2">${p.title}</h2>
+                        <p class="text-xs text-white/65 leading-relaxed mb-4">${p.desc}</p>
+                        <ul class="space-y-1.5 text-xs text-white/80 mb-6">
+                            ${p.features.map(f => `<li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400 text-[11px]"></i><span>${f}</span></li>`).join('')}
+                        </ul>
+                    </div>
+                    <button 
+                        type="button"
+                        data-title="${p.title}"
+                        class="order-btn glow-btn relative z-10 w-full py-3 rounded-2xl bg-rose-500/25 hover:bg-rose-500/40 border border-rose-300/35 text-xs font-extrabold tracking-wider uppercase text-white transition-all active:scale-95 cursor-pointer"
+                    >
+                        Contact on Discord
+                    </button>
+                </article>
+            `).join('');
+
+            gridEl.querySelectorAll('.glass-card').forEach((card) => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+                    card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+                });
+            });
+
+            gridEl.querySelectorAll('.order-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    copyDiscord(btn.getAttribute('data-title'));
+                });
+            });
+        }
+
+        const topDcBtn = document.getElementById('copy-dc-top');
+        if (topDcBtn) topDcBtn.addEventListener('click', () => copyDiscord());
+
+        const bgVideo = document.getElementById('bg-video');
+        const bgFallback = document.getElementById('bg-fallback');
+        if (bgVideo) {
+            bgVideo.addEventListener('error', () => {
+                bgVideo.style.display = 'none';
+                if (bgFallback) bgFallback.classList.remove('hidden');
+            });
+            bgVideo.play().catch(() => {});
+        }
+    </script>
+</body>
+</html>
